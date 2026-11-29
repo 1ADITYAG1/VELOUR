@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velour — Your Style. Your Design. Your Identity.</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  
+
+  <!-- Navbar -->
+  <header>
+    <div class="logo" onclick="openPage('home')">VEL<span>OUR</span></div>
+    <nav>
+      <button onclick="openPage('home')">Home</button>
+      <button onclick="openPage('shop')">Ready-Made Shop</button>
+      <button onclick="openPage('catalog')">Customize Blanks</button>
+      <button onclick="openPage('studio')">Design Studio</button>
+      <button onclick="openPage('admin')">Admin</button>
+      <button class="cart-btn" onclick="openPage('cart')">Cart (<span id="cart-count">0</span>)</button>
+    </nav>
+  </header>
+
+  <!-- 1. HOMEPAGE -->
+  <section id="home" class="page">
+    <div class="hero">
+      <h1>Your Style. Your Design. <span>Your Identity.</span></h1>
+      <p>Customize your own Velour T-shirts & Hoodies or buy our ready-to-wear collection.</p>
+      <div class="hero-btns">
+        <button class="btn-orange" onclick="startCustomizing(0)">Customize Your Own</button>
+        <button class="btn-outline" onclick="openPage('shop')">Shop Ready-Made</button>
+      </div>
+    </div>
+
+    <div class="box">
+      <h2>Trending Ready-Made Apparel</h2>
+      <div id="home-readymade" class="grid"></div>
+    </div>
+
+    <div class="box">
+      <h2>Blank Apparel to Customize</h2>
+      <div id="home-products" class="grid"></div>
+    </div>
+  </section>
+
+  <!-- 2. READY-MADE SHOP -->
+  <section id="shop" class="page hidden">
+    <div class="box">
+      <h2>Velour Ready-to-Wear Collection</h2>
+      <p style="color:#555; margin-top:5px;">Pre-designed graphic apparel ready to order immediately.</p>
+      <div class="filter-bar">
+        <button onclick="filterReadyMade('All')">All</button>
+        <button onclick="filterReadyMade('T-Shirt')">T-Shirts</button>
+        <button onclick="filterReadyMade('Hoodie')">Hoodies</button>
+      </div>
+      <div id="readymade-grid" class="grid"></div>
+    </div>
+  </section>
+
+  <!-- 3. CUSTOMIZE BLANKS CATALOGUE -->
+  <section id="catalog" class="page hidden">
+    <div class="box">
+      <h2>Choose a Velour Blank to Customize</h2>
+      <div class="filter-bar">
+        <button onclick="filterCategory('All')">All</button>
+        <button onclick="filterCategory('Basic T-Shirts')">Basic T-Shirts</button>
+        <button onclick="filterCategory('Oversized T-Shirts')">Oversized T-Shirts</button>
+        <button onclick="filterCategory('Basic Hoodies')">Basic Hoodies</button>
+        <button onclick="filterCategory('Premium Hoodies')">Premium Hoodies</button>
+      </div>
+      <div id="catalog-products" class="grid"></div>
+    </div>
+  </section>
+
+  <!-- 4. INTERACTIVE DESIGN STUDIO -->
+  <section id="studio" class="page hidden">
+    <div class="studio-box">
+      <!-- Left Controls -->
+      <div class="controls">
+        <h3 id="selected-name">Basic Cotton T-Shirt</h3>
+        <p class="price">Price: ₹<span id="selected-price">499</span></p>
+
+        <label>1. Custom Text & Font:</label>
+        <input type="text" id="text-input" placeholder="Type text here..." oninput="updatePreview()" />
+        <div class="row">
+          <select id="font-select" onchange="updatePreview()">
+            <option value="Arial, sans-serif">Arial</option>
+            <option value="Impact, sans-serif">Impact</option>
+            <option value="'Courier New', monospace">Courier Mono</option>
+            <option value="Georgia, serif">Georgia Serif</option>
+          </select>
+          <input type="color" id="text-color" value="#ff5500" onchange="updatePreview()" title="Text Color" />
+        </div>
+
+        <label>2. Text Size (<span id="text-size-val">22</span>px) & Rotation (<span id="rotate-val">0</span>°):</label>
+        <div class="row">
+          <input type="range" id="text-size" min="12" max="42" value="22" oninput="updatePreview()" />
+          <input type="range" id="rotate-range" min="-45" max="45" value="0" oninput="updatePreview()" />
+        </div>
+
+        <label>3. Upload Logo / Image & Adjust Logo Size (<span id="logo-size-val">80</span>px):</label>
+        <input type="file" id="logo-upload" accept="image/*" onchange="uploadLogo(event)" />
+        <input type="range" id="logo-size" min="30" max="150" value="80" oninput="updatePreview()" />
+
+        <label>4. Move Design Up / Down:</label>
+        <input type="range" id="pos-y" min="-50" max="50" value="0" oninput="updatePreview()" />
+
+        <label>5. Quick Print Badges:</label>
+        <div class="badge-bar">
+          <button type="button" onclick="applyBadge('⚡ VELOUR 26')">⚡ VELOUR 26</button>
+          <button type="button" onclick="applyBadge('🔥 LIMITED')">🔥 LIMITED</button>
+          <button type="button" onclick="applyBadge('★ ORIGINAL')">★ ORIGINAL</button>
+        </div>
+
+        <label>6. Choose Apparel Color:</label>
+        <div class="colors">
+          <button style="background:#ffffff" onclick="changeShirtColor('#ffffff', 'White')"></button>
+          <button style="background:#111111" onclick="changeShirtColor('#111111', 'Black')"></button>
+          <button style="background:#d4d4d8" onclick="changeShirtColor('#d4d4d8', 'Light Grey')"></button>
+          <button style="background:#ff5500" onclick="changeShirtColor('#ff5500', 'Orange')"></button>
+          <button style="background:#ccff00" onclick="changeShirtColor('#ccff00', 'Electric Lime')"></button>
+        </div>
+
+        <label>7. Select Size:</label>
+        <select id="size-input">
+          <option>XS</option><option>S</option><option selected>M</option>
+          <option>L</option><option>XL</option><option>XXL</option>
+        </select>
+
+        <div class="row" style="margin-top:10px;">
+          <button class="btn-black" onclick="resetDesign()">Reset</button>
+          <button class="btn-orange" onclick="addCustomToCart()">Add Custom to Cart</button>
+        </div>
+      </div>
+
+      <!-- Right Live Mockup Preview -->
+      <div class="preview-area">
+        <div class="view-tabs">
+          <button id="front-btn" class="active" onclick="setSide('Front')">Front View</button>
+          <button id="back-btn" onclick="setSide('Back')">Back View</button>
+        </div>
+
+        <div id="garment-box" class="tshirt-shape">
+          <span id="side-badge">FRONT</span>
+          <div class="print-area">
+            <div id="movable-design">
+              <img id="preview-logo" src="" alt="" class="hidden" />
+              <p id="preview-text">VELOUR</p>
+            </div>
+          </div>
+        </div>
+        <p style="font-size:12px; color:#666; margin-top:12px;">Use the sliders on the left to resize, rotate & position your design.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SHOPPING CART & CHECKOUT -->
+  <section id="cart" class="page hidden">
+    <div class="box">
+      <h2>Shopping Cart</h2>
+      <div id="cart-list"></div>
+      <h3 style="margin-top:15px;">Total Amount: ₹<span id="total-price">0</span></h3>
+
+      <form class="checkout-form" onsubmit="placeOrder(event)">
+        <h3>Delivery Details</h3>
+        <input type="text" id="buyer-name" placeholder="Your Full Name" required />
+        <input type="tel" id="buyer-phone" placeholder="Phone Number (10 digits)" pattern="[0-9]{10}" maxlength="10" required />
+        <input type="text" id="buyer-address" placeholder="Full Delivery Address" required />
+        <button type="submit" class="btn-orange">Place Order</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 6. ADMIN PANEL -->
+    <!-- 6. PASSWORD-PROTECTED ADMIN PANEL -->
+  <section id="admin" class="page hidden">
+    <div class="box">
+      <!-- Universal Password Login Box -->
+      <div id="admin-login-box" class="checkout-form" style="margin: 30px auto;">
+        <h2>Admin Access</h2>
+        <p style="font-size:13px; color:#555;">Enter the universal admin password to view customer orders.</p>
+        <input type="password" id="admin-pass-input" placeholder="Enter Universal Password" onkeydown="if(event.key==='Enter') unlockAdmin()" />
+        <button type="button" class="btn-orange" onclick="unlockAdmin()">Unlock Admin Panel</button>
+      </div>
+
+      <!-- Protected Admin Orders Dashboard -->
+      <div id="admin-content" class="hidden">
+        <div class="row" style="justify-content:space-between; margin-bottom:15px;">
+          <h2>Velour Admin Dashboard — Customer Orders</h2>
+          <button class="btn-black" onclick="lockAdmin()">Lock Admin</button>
+        </div>
+        <div id="admin-orders"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <footer>
+    <p>VELOUR • Your Style. Your Design. Your Identity.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
